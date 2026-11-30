@@ -3,7 +3,7 @@ import React, { FC, Fragment } from 'react';
 import { color, spacing } from '../_tokens';
 import { NavDesktopItem } from './NavDesktopItem';
 import { HeaderDesktopItem, HeaderDesktopItemContent } from './types';
-import { focusRing } from './styles';
+import { belowFullNavOnly, focusRing } from './styles';
 import { Text } from '../Text';
 import { VStack } from '../Stack/Stack';
 import { LinkWithWrapper } from '../LinkWithWrapper';
@@ -41,6 +41,10 @@ const Separator = styled.div<{ index: number }>`
   padding-left: ${spacing[3]};
   padding-right: ${spacing[3]};
   padding-bottom: ${spacing[2]};
+`;
+
+const BelowFullNavOnly = styled.div`
+  ${belowFullNavOnly}
 `;
 
 const CardImage = styled.img`
@@ -103,7 +107,14 @@ export const NavDesktopContent: FC<Props> = ({ item }) => {
                   </Text>
                 </Separator>
               )}
-              {content.type === 'link' && <NavDesktopItem content={content} />}
+              {content.type === 'link' &&
+                (content.belowFullNavOnly ? (
+                  <BelowFullNavOnly>
+                    <NavDesktopItem content={content} />
+                  </BelowFullNavOnly>
+                ) : (
+                  <NavDesktopItem content={content} />
+                ))}
               {content.type === 'card' && <NavDesktopItemCard {...content} />}
             </Fragment>
           ))}

@@ -4,7 +4,7 @@ import * as NavigationMenu from '@radix-ui/react-navigation-menu';
 import { NavDesktopLink } from './NavDesktopLink';
 import { NavDesktopTrigger } from './NavDesktopTrigger';
 import { HeaderLinksAll, createDesktopMenu } from './data';
-import { fullNavBreakpoint } from './styles';
+import { fullNavOnly as fullNavOnlyStyles } from './styles';
 
 // Root and pipeline items stay unpositioned so a pipeline menu can be
 // positioned against the full header row. Other menus position against
@@ -34,13 +34,7 @@ const NavigationMenuItem = styled(NavigationMenu.Item, {
 })<{ isPipeline?: boolean; fullNavOnly?: boolean }>`
   position: ${({ isPipeline }) => (isPipeline ? 'static' : 'relative')};
 
-  ${({ fullNavOnly }) =>
-    fullNavOnly &&
-    `
-    @media (max-width: ${fullNavBreakpoint - 1}px) {
-      display: none;
-    }
-  `}
+  ${({ fullNavOnly }) => fullNavOnly && fullNavOnlyStyles}
 `;
 
 interface NavDesktopProps {

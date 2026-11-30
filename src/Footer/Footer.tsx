@@ -19,6 +19,11 @@ const focusRing = (inverse?: boolean) => `
   outline-offset: 2px;
 `;
 
+// The design's desktop footer is 1060px wide. The link grid and the bottom
+// row share this cap and both start at the container's left edge, so the
+// last social icon lines up with the right edge of the last column.
+const footerMaxWidth = '1060px';
+
 const Directory = styled.nav`
   margin-bottom: ${spacing[12]};
 
@@ -43,12 +48,14 @@ const Columns = styled.div`
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
-  // Size the five desktop columns to their content so long labels stay on
-  // one line, and spread the spare width between them as in the design.
+  // Five equal desktop columns on the design's grid: 180px tracks with a
+  // 40px gap (a 220px pitch) once the footer is 1060px wide. Narrower, the
+  // gap eases down to 16px and the tracks shrink together, but never below
+  // their content, so the longest labels stay on one line.
   ${minLg} {
-    grid-template-columns: repeat(5, max-content);
-    justify-content: space-between;
-    column-gap: ${spacing[6]};
+    grid-template-columns: repeat(5, minmax(max-content, 1fr));
+    column-gap: clamp(${spacing[4]}, calc((100% - 900px) / 4), 40px);
+    max-width: ${footerMaxWidth};
   }
 `;
 
@@ -165,6 +172,10 @@ const BottomRow = styled.div`
   flex-wrap: wrap;
   gap: ${spacing[5]};
   justify-content: space-between;
+
+  ${minLg} {
+    max-width: ${footerMaxWidth};
+  }
 `;
 
 const Colophon = styled(HStack)`
