@@ -12,6 +12,22 @@ import { typography } from '../_helpers';
 export const fullNavBreakpoint = 1240;
 
 /**
+ * Hide an element below / from `fullNavBreakpoint`. display: none also takes
+ * it out of the tab order and the accessibility tree.
+ */
+export const fullNavOnly = css`
+  @media (max-width: ${fullNavBreakpoint - 1}px) {
+    display: none;
+  }
+`;
+
+export const belowFullNavOnly = css`
+  @media (min-width: ${fullNavBreakpoint}px) {
+    display: none;
+  }
+`;
+
+/**
  * Width at which the desktop nav replaces the mobile menu: the narrowest width
  * where the five items left once Enterprise is hidden fit at full spacing,
  * with at least 24px before Contact / Sign in, signed in and signed out.

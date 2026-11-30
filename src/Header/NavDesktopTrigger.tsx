@@ -2,12 +2,14 @@ import React, { FC } from 'react';
 import styled from '@emotion/styled';
 import * as NavigationMenu from '@radix-ui/react-navigation-menu';
 import { Icon } from '../Icon/Icon';
+import { useMediaQuery } from '../_hooks/useMediaQuery';
 import { useHeaderContext } from './context';
 import { HeaderDesktopItem } from './types';
 import { NavDesktopContent } from './NavDesktopContent';
 import { NavDesktopPipeline } from './NavDesktopPipeline';
 import {
   focusRing,
+  fullNavBreakpoint,
   NavigationMenuItem,
   navItemColor,
   navItemHoverColor,
@@ -100,7 +102,19 @@ const NavigationMenuContent = styled.div<{
 
 export const NavDesktopTrigger: FC<DesktopItemProps> = ({ item }) => {
   const { theme, desktopActiveId } = useHeaderContext();
-  const isActive = desktopActiveId ? desktopActiveId === item.id : false;
+  // Matches the CSS that shows `belowFullNavOnly` entries. Null until
+  // hydration, so server output doesn't depend on the width.
+  const belowFullNav = useMediaQuery({ max: fullNavBreakpoint - 1 });
+  const containsActive = !!item.menu?.some((column) =>
+    column.content.some(
+      (content) =>
+        content.id === desktopActiveId &&
+        (!content.belowFullNavOnly || belowFullNav)
+    )
+  );
+  const isActive = desktopActiveId
+    ? desktopActiveId === item.id || containsActive
+    : false;
 
   return (
     <>

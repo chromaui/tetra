@@ -360,6 +360,14 @@ export const createDesktopMenu = (
               type: 'link',
               description: 'Increase margins by speeding up client sign-off',
             },
+            {
+              // Enterprise is a top-level item from fullNavBreakpoint up.
+              ...links.enterprise,
+              type: 'link',
+              id: 'enterprise',
+              description: 'Scale frontend development & testing',
+              belowFullNavOnly: true,
+            },
           ],
         },
         {

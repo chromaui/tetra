@@ -60,6 +60,18 @@ export interface HeaderDesktopPipeline {
 
 interface HeaderDesktopItemContentBase {
   title: string;
+  /**
+   * The `desktopActiveId` this entry stands for. When it's the active id, the
+   * menu's trigger is marked as containing the current page.
+   */
+  id?: string;
+  /**
+   * Shown only below `fullNavBreakpoint`, for pages that have their own
+   * `fullNavOnly` top-level item from there up. From `fullNavBreakpoint` the
+   * entry is display: none, so it's out of the tab order and the
+   * accessibility tree.
+   */
+  belowFullNavOnly?: boolean;
   description?: string;
   linkWrapper?: any;
   icon?: Icons;
