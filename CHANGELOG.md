@@ -1,3 +1,15 @@
+# v4.0.1 (Mon Nov 30 2026)
+
+#### 🐛 Bug Fix
+
+- List Enterprise in Solutions below 1240px [#164](https://github.com/chromaui/tetra/pull/164) ([@winkerVSbecks](https://github.com/winkerVSbecks))
+
+#### Authors: 1
+
+- Varun Vachhar ([@winkerVSbecks](https://github.com/winkerVSbecks))
+
+---
+
 # v4.0.0 (Sat Nov 28 2026)
 
 #### 💥 Breaking Change
