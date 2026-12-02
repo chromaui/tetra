@@ -18,3 +18,13 @@ export const IconComponent: Story = {
     layout: 'centered',
   },
 };
+
+export const XLogo: Story = {
+  args: {
+    size: 20,
+    name: 'x',
+  },
+  parameters: {
+    layout: 'centered',
+  },
+};

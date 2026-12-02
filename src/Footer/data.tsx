@@ -155,11 +155,7 @@ export const createFooterColumns = (
 
 export const footerSocialLinks: FooterSocialItem[] = [
   { title: 'GitHub', icon: 'github', href: 'https://github.com/chromaui/' },
-  {
-    title: 'Twitter',
-    icon: 'twitter',
-    href: 'https://twitter.com/chromaticcom',
-  },
+  { title: 'X', icon: 'x', href: 'https://x.com/chromaticcom' },
   {
     title: 'BlueSky',
     icon: 'bluesky',

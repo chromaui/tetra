@@ -75,5 +75,8 @@ export const Semantics: Story = {
     await expect(
       canvas.getByRole('link', { name: 'Chromatic on GitHub' })
     ).toBeInTheDocument();
+    await expect(
+      canvas.getByRole('link', { name: 'Chromatic on X' })
+    ).toHaveAttribute('href', 'https://x.com/chromaticcom');
   },
 };
