@@ -1,3 +1,15 @@
+# v4.1.0 (Wed Dec 02 2026)
+
+#### 🚀 Enhancement
+
+- Footer: replace the Twitter bird with the X logo [#165](https://github.com/chromaui/tetra/pull/165) ([@winkerVSbecks](https://github.com/winkerVSbecks))
+
+#### Authors: 1
+
+- Varun Vachhar ([@winkerVSbecks](https://github.com/winkerVSbecks))
+
+---
+
 # v4.0.1 (Mon Nov 30 2026)
 
 #### 🐛 Bug Fix
