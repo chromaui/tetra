@@ -33,7 +33,7 @@ export const Inverse: Story = {
 const focusFirstLink: Story['play'] = async ({ canvasElement }) => {
   const canvas = within(canvasElement);
   await userEvent.tab();
-  const link = canvas.getByRole('link', { name: 'Frontend-ready agents' });
+  const link = canvas.getByRole('link', { name: 'UI Context' });
   await expect(link).toHaveFocus();
 };
 

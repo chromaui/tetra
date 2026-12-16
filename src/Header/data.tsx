@@ -36,22 +36,24 @@ export const defaultLinks: HeaderLinksAll = {
     title: 'Sign up',
     href: 'https://app.chromatic.com/signup',
   },
+  // Deprecated: no longer shown in the navigation. Kept so existing link
+  // overrides keep type-checking. Points at the UI Context page.
   agents: {
     title: 'Frontend-ready agents',
     icon: 'wand',
     iconColor: 'purple500',
     iconBackground: '#F5EEFF',
-    href: '/features/agents',
+    href: '/features/context',
   },
   context: {
-    title: 'Code UI with fewer tokens',
-    icon: 'component',
-    iconColor: 'blue500',
-    iconBackground: '#ECF3FD',
+    title: 'UI Context',
+    icon: 'wand',
+    iconColor: 'purple500',
+    iconBackground: '#F5EEFF',
     href: '/features/context',
   },
   uiTest: {
-    title: 'Self-correcting loop',
+    title: 'UI Tests',
     icon: 'contrast',
     iconColor: 'cyan500',
     iconBackground: '#E6F6F4',
@@ -119,7 +121,7 @@ export const defaultLinks: HeaderLinksAll = {
     href: '/features/steadysnap',
   },
   uiReview: {
-    title: 'Human sign-off',
+    title: 'UI Review',
     icon: 'batchaccept',
     iconColor: 'green500',
     iconBackground: '#ECF8E7',
@@ -256,10 +258,10 @@ export const defaultLinks: HeaderLinksAll = {
     iconColor: 'pink500',
   },
   // Deprecated: no longer shown in the navigation. /ai is retired and
-  // redirects to /features/agents.
+  // redirects to /features/context.
   ai: {
     title: 'AI & Agents',
-    href: '/features/agents',
+    href: '/features/context',
     icon: 'wand',
     iconColor: 'purple500',
   },
@@ -284,16 +286,12 @@ export const createDesktopMenu = (
           {
             icon: 'wand',
             iconColor: 'purple500',
-            iconBackground: links.agents.iconBackground,
+            iconBackground: links.context.iconBackground,
             links: [
               {
-                ...links.agents,
+                ...links.context,
                 description:
                   'Give agents your components, patterns, and tools.',
-              },
-              {
-                ...links.context,
-                description: 'Compact UI context that refreshes on merge.',
               },
             ],
           },
@@ -304,13 +302,15 @@ export const createDesktopMenu = (
             links: [
               {
                 ...links.uiTest,
-                description: 'Make agents fix UI failures before review.',
+                description: 'Make agents fix UI regressions before review.',
               },
             ],
             subpages: [
               links.visualTest,
               links.interactionTest,
               links.accessibilityTest,
+              links.turboSnap,
+              links.steadySnap,
             ],
           },
           {
@@ -320,7 +320,7 @@ export const createDesktopMenu = (
             links: [
               {
                 ...links.uiReview,
-                description: 'Review affected UI and decide what ships.',
+                description: 'See each PR’s UI changes and decide what ships.',
               },
             ],
             subpages: [links.publish],
@@ -481,11 +481,10 @@ export const createMobileMenu = (
   return [
     {
       name: 'Platform',
-      maxItems: 4,
+      maxItems: 3,
       moreLabel: 'View all features',
       moreTitle: 'Features',
       content: [
-        links.agents,
         links.context,
         links.uiTest,
         links.uiReview,
@@ -498,13 +497,7 @@ export const createMobileMenu = (
       ],
     },
     {
-      content: [
-        links.pricing,
-        links.enterprise,
-        links.docs,
-        links.blog,
-        links.sales,
-      ],
+      content: [links.pricing, links.docs, links.blog, links.sales],
     },
     {
       name: 'Integrations',
@@ -521,7 +514,7 @@ export const createMobileMenu = (
     {
       name: 'Use cases',
       collapsible: true,
-      content: [links.designSystems, links.digitalAgencies],
+      content: [links.enterprise, links.designSystems, links.digitalAgencies],
     },
     {
       name: 'Customer stories',

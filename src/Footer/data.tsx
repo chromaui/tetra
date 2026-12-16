@@ -9,32 +9,23 @@ export const createFooterColumns = (
   {
     title: 'Platform',
     links: [
-      {
-        title: 'Frontend-ready agents',
-        href: '/features/agents',
-        LinkWrapper,
-      },
-      { title: 'Self-correcting loop', href: '/features/test', LinkWrapper },
-      { title: 'Human sign-off', href: '/features/review', LinkWrapper },
-      {
-        title: 'Code UI with fewer tokens',
-        href: '/features/context',
-        LinkWrapper,
-      },
+      { title: 'UI Context', href: '/features/context', LinkWrapper },
+      { title: 'UI Tests', href: '/features/test', LinkWrapper },
+      { title: 'UI Review', href: '/features/review', LinkWrapper },
       { title: 'Pricing', href: '/pricing', LinkWrapper },
     ],
   },
   {
     title: 'Features',
     links: [
-      { title: 'Visual test', href: '/features/visual-test', LinkWrapper },
+      { title: 'Visual testing', href: '/features/visual-test', LinkWrapper },
       {
-        title: 'Interaction test',
+        title: 'Interaction testing',
         href: '/features/interaction-test',
         LinkWrapper,
       },
       {
-        title: 'Accessibility test',
+        title: 'Accessibility testing',
         href: '/features/accessibility-test',
         LinkWrapper,
       },
@@ -47,11 +38,11 @@ export const createFooterColumns = (
     title: 'Integrations',
     links: [
       { title: 'Storybook', href: '/storybook', LinkWrapper },
+      { title: 'React Native', href: '/react-native', LinkWrapper },
       { title: 'Vitest', href: '/vitest', LinkWrapper },
       { title: 'Playwright', href: '/playwright', LinkWrapper },
       { title: 'Cypress', href: '/cypress', LinkWrapper },
-      { title: 'React Native', href: '/react-native', LinkWrapper },
-      { title: 'Figma plugin', href: '/features/figma-plugin' },
+      { title: 'Figma', href: '/features/figma-plugin' },
     ],
   },
   {
