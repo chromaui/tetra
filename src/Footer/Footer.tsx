@@ -32,7 +32,7 @@ const Directory = styled.nav`
   }
 `;
 
-// The longest labels ("Code UI with fewer tokens", "Frontend workflow for
+// The longest labels ("A11y budget calculator", "Frontend workflow for
 // AI") need about 166px. Step up a column only once every column has room
 // for them on one line: one column on phones, two from sm, three from md.
 const Columns = styled.div`
