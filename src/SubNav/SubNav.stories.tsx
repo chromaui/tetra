@@ -95,7 +95,7 @@ export const CollapsedOverPageContent: Story = {
             pointerEvents: 'auto',
             height: '300px',
             padding: '20px',
-            background: color.blue500,
+            background: color.blue800,
             color: color.white,
           }}
         >
