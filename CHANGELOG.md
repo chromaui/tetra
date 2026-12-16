@@ -1,3 +1,15 @@
+# v4.2.0 (Wed Dec 16 2026)
+
+#### 🚀 Enhancement
+
+- Match the header and footer menus to the marketing site [#166](https://github.com/chromaui/tetra/pull/166) ([@winkerVSbecks](https://github.com/winkerVSbecks))
+
+#### Authors: 1
+
+- Varun Vachhar ([@winkerVSbecks](https://github.com/winkerVSbecks))
+
+---
+
 # v4.1.0 (Wed Dec 02 2026)
 
 #### 🚀 Enhancement
