@@ -1,6 +1,7 @@
 import { Meta, StoryObj } from '@storybook/react-vite';
 import React from 'react';
-import { within, userEvent } from 'storybook/test';
+import { expect, screen, within, userEvent, waitFor } from 'storybook/test';
+import { color } from '../_tokens';
 import { SubNav } from './SubNav';
 
 const meta: Meta<typeof SubNav> = {
@@ -72,6 +73,50 @@ export const Collapsed: Story = {
     });
     MenuButton.focus();
     await userEvent.keyboard('{enter}');
+  },
+};
+
+/**
+ * Page content with its own z-index, such as a hero, sits right below the
+ * sub-nav. The open menu has to stay on top of it.
+ */
+export const CollapsedOverPageContent: Story = {
+  ...Collapsed,
+  decorators: [
+    (storyFn) => (
+      <div style={{ height: '400px' }}>
+        {storyFn()}
+        <div
+          style={{
+            position: 'relative',
+            zIndex: 1,
+            // An open Radix menu turns pointer events off on the page, which
+            // would hide this block from the hit test in the play function.
+            pointerEvents: 'auto',
+            height: '300px',
+            padding: '20px',
+            background: color.blue500,
+            color: color.white,
+          }}
+        >
+          Page content with a z-index must not cover the open menu.
+        </div>
+      </div>
+    ),
+  ],
+  play: async (context) => {
+    await Collapsed.play?.(context);
+    const items = await screen.findAllByRole('menuitem');
+    await waitFor(() => {
+      for (const item of items) {
+        const { left, top, width, height } = item.getBoundingClientRect();
+        const topmost = document.elementsFromPoint(
+          left + width / 2,
+          top + height / 2
+        )[0];
+        expect(item.contains(topmost)).toBe(true);
+      }
+    });
   },
 };
 

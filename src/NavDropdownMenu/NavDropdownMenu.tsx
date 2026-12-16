@@ -12,6 +12,9 @@ const NavDropdownMenuContent = styled(RadixDropdownMenu.Content)`
   background: ${color.white};
   border-radius: 4px;
   padding: ${spacing[2]};
+  /* Radix copies this to the menu's positioned wrapper. Without it, page
+     content with its own z-index paints over the open menu. */
+  z-index: 100;
 
   box-shadow:
     0px 0px 15px ${color.blackTr05},
