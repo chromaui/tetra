@@ -39,9 +39,7 @@ export const KeyboardFocusMainPage: Story = {
     const canvas = within(canvasElement);
     await userEvent.tab();
     await userEvent.tab();
-    await expect(
-      canvas.getByRole('link', { name: /Code UI with fewer tokens/ })
-    ).toHaveFocus();
+    await expect(canvas.getByRole('link', { name: /UI Tests/ })).toHaveFocus();
   },
 };
 

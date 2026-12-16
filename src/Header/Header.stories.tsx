@@ -456,9 +456,7 @@ export const DesktopDarkKeyboardFocus: Story = {
     await expect(trigger).toHaveAttribute('aria-expanded', 'true');
     await userEvent.keyboard('{arrowdown}');
     await waitFor(() =>
-      expect(
-        canvas.getByRole('link', { name: /Frontend-ready agents/ })
-      ).toHaveFocus()
+      expect(canvas.getByRole('link', { name: /UI Context/ })).toHaveFocus()
     );
     await userEvent.keyboard('{escape}');
     await waitFor(() => expect(trigger).toHaveFocus());
@@ -486,9 +484,7 @@ export const DesktopLightKeyboardFocusInMenu: Story = {
     await userEvent.keyboard('{arrowdown}');
     await userEvent.keyboard('{arrowdown}');
     await waitFor(() =>
-      expect(
-        canvas.getByRole('link', { name: /Code UI with fewer tokens/ })
-      ).toHaveFocus()
+      expect(canvas.getByRole('link', { name: /UI Tests/ })).toHaveFocus()
     );
   },
 };
@@ -615,10 +611,8 @@ export const MobileOpen: Story = {
       name: 'Toggle Menu',
     });
     await userEvent.click(MenuButton);
-    // The desktop nav hides Enterprise below fullNavBreakpoint; the mobile
-    // menu always lists it.
     await expect(
-      await within(document.body).findByRole('link', { name: /Enterprise/ })
+      await within(document.body).findByRole('button', { name: 'Use cases' })
     ).toBeVisible();
   },
 };
@@ -648,6 +642,11 @@ export const MobileOpenTall: Story = {
         }
       }
     }
+    // The desktop nav hides Enterprise below fullNavBreakpoint; the mobile
+    // menu lists it under Use cases.
+    await expect(
+      await within(document.body).findByRole('link', { name: /Enterprise/ })
+    ).toBeVisible();
   },
 };
 
