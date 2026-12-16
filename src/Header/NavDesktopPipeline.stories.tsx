@@ -32,7 +32,25 @@ const meta: Meta<typeof NavDesktopPipeline> = {
 export default meta;
 type Story = StoryObj<typeof NavDesktopPipeline>;
 
-export const Default: Story = {};
+// Two related pages per column, each column lined up with its step.
+export const Default: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const rect = (name: string | RegExp) =>
+      canvas.getByRole('link', { name }).getBoundingClientRect();
+    const columns: [RegExp, string, string][] = [
+      [/UI Context/, 'Visual testing', 'Interaction testing'],
+      [/UI Tests/, 'Accessibility testing', 'TurboSnap'],
+      [/UI Review/, 'SteadySnap', 'Storybook Publish'],
+    ];
+    for (const [step, first, second] of columns) {
+      await expect(rect(first).left).toBeCloseTo(rect(step).left, 0);
+      await expect(rect(second).left).toBeCloseTo(rect(step).left, 0);
+      await expect(rect(first).top).toBeCloseTo(rect('Visual testing').top, 0);
+      await expect(rect(second).top).toBeGreaterThan(rect(first).top);
+    }
+  },
+};
 
 export const KeyboardFocusMainPage: Story = {
   play: async ({ canvasElement }) => {
@@ -40,6 +58,35 @@ export const KeyboardFocusMainPage: Story = {
     await userEvent.tab();
     await userEvent.tab();
     await expect(canvas.getByRole('link', { name: /UI Tests/ })).toHaveFocus();
+  },
+};
+
+// Tab order follows the visual order: the steps from left to right, then the
+// related pages down each column, then the integrations.
+export const KeyboardFocusSubpage: Story = {
+  play: async ({ canvasElement }) => {
+    const canvas = within(canvasElement);
+    const order = [
+      /UI Context/,
+      /UI Tests/,
+      /UI Review/,
+      'Visual testing',
+      'Interaction testing',
+      'Accessibility testing',
+      'TurboSnap',
+      'SteadySnap',
+      'Storybook Publish',
+      'Storybook',
+    ];
+    for (const name of order) {
+      await userEvent.tab();
+      await expect(canvas.getByRole('link', { name })).toHaveFocus();
+    }
+    // Step back so Chromatic captures the focus ring on a related page.
+    await userEvent.tab({ shift: true });
+    await expect(
+      canvas.getByRole('link', { name: 'Storybook Publish' })
+    ).toHaveFocus();
   },
 };
 

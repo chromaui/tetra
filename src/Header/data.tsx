@@ -305,13 +305,6 @@ export const createDesktopMenu = (
                 description: 'Make agents fix UI regressions before review.',
               },
             ],
-            subpages: [
-              links.visualTest,
-              links.interactionTest,
-              links.accessibilityTest,
-              links.turboSnap,
-              links.steadySnap,
-            ],
           },
           {
             icon: 'batchaccept',
@@ -323,8 +316,15 @@ export const createDesktopMenu = (
                 description: 'See each PR’s UI changes and decide what ships.',
               },
             ],
-            subpages: [links.publish],
           },
+        ],
+        subpages: [
+          links.visualTest,
+          links.interactionTest,
+          links.accessibilityTest,
+          links.turboSnap,
+          links.steadySnap,
+          links.publish,
         ],
         sidebar: {
           title: 'Integrations',

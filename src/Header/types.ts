@@ -41,17 +41,21 @@ export interface HeaderPipelineStep {
   iconBackground?: string;
   /** Main pages, shown with a bold title and a description. */
   links: HeaderPipelineLink[];
-  /** Related pages, shown as compact icon rows below the main pages. */
-  subpages?: HeaderPipelineLink[];
 }
 
 /**
  * A full-width menu that reads left to right as a pipeline: each step is a
- * column with a step tile, main pages and related pages, plus an optional
- * sidebar list (used for integrations).
+ * column with a step tile and main pages. Related pages sit below a divider,
+ * in columns aligned with the steps, plus an optional sidebar list (used for
+ * integrations).
  */
 export interface HeaderDesktopPipeline {
   steps: HeaderPipelineStep[];
+  /**
+   * Related pages, shown as compact icon rows below the steps. They're split
+   * evenly across the step columns, filling each column from top to bottom.
+   */
+  subpages?: HeaderPipelineLink[];
   sidebar?: {
     title: string;
     links: HeaderPipelineLink[];

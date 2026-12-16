@@ -28,19 +28,30 @@ const Inside = styled.div`
   overflow: hidden;
 `;
 
-const Steps = styled.div`
-  display: flex;
+const Main = styled.div`
   flex: 1 1 0;
   min-width: 0;
-  gap: ${spacing[6]};
   padding: ${spacing[6]} ${spacing[3]};
 `;
 
-const Column = styled.div`
-  display: flex;
-  flex-direction: column;
-  flex: 1 1 0;
-  min-width: 0;
+// Shared by the steps and the related pages, so their columns line up.
+const columnGrid = (columns: number) => css`
+  display: grid;
+  grid-template-columns: repeat(${columns}, minmax(0, 1fr));
+  column-gap: ${spacing[6]};
+`;
+
+const Steps = styled('div', {
+  shouldForwardProp: (propName) => propName !== 'columns',
+})<{ columns: number }>`
+  ${({ columns }) => columnGrid(columns)}
+`;
+
+// Inset to line up with the step tiles and link text.
+const Divider = styled.div`
+  height: 1px;
+  margin: ${spacing[3]};
+  background-color: ${color.slate300};
 `;
 
 const Rail = styled.div`
@@ -98,8 +109,16 @@ const MainList = styled(List)`
   gap: ${spacing[1]};
 `;
 
-const SubList = styled(List)`
-  padding-top: ${spacing[1]};
+const SubList = styled(List, {
+  shouldForwardProp: (propName) =>
+    propName !== 'columns' && propName !== 'rows',
+})<{ columns: number; rows: number }>`
+  ${({ columns }) => columnGrid(columns)}
+  grid-template-rows: repeat(${({ rows }) => rows}, auto);
+  grid-auto-flow: column;
+  /* The longest label is wider than its column's text area at the narrowest
+     desktop widths; it has room to run into the space before the arrow. */
+  white-space: nowrap;
 `;
 
 const SidebarList = styled(List)`
@@ -327,7 +346,7 @@ const PipelineColumn = ({
   step: HeaderPipelineStep;
   isLast: boolean;
 }) => (
-  <Column>
+  <div>
     <Rail aria-hidden="true">
       <StepTile background={step.iconBackground}>
         <Icon name={step.icon} size={14} color={step.iconColor} />
@@ -339,27 +358,35 @@ const PipelineColumn = ({
         <PipelineMainLink key={link.href} link={link} />
       ))}
     </MainList>
-    {step.subpages && step.subpages.length > 0 && (
-      <SubList>
-        {step.subpages.map((link) => (
-          <PipelineRowLink key={link.href} link={link} variant="subpage" />
-        ))}
-      </SubList>
-    )}
-  </Column>
+  </div>
 );
 
 export const NavDesktopPipeline: FC<Props> = ({ pipeline }) => (
   <Inside>
-    <Steps>
-      {pipeline.steps.map((step, i) => (
-        <PipelineColumn
-          key={step.links[0]?.href || i}
-          step={step}
-          isLast={i === pipeline.steps.length - 1}
-        />
-      ))}
-    </Steps>
+    <Main>
+      <Steps columns={pipeline.steps.length}>
+        {pipeline.steps.map((step, i) => (
+          <PipelineColumn
+            key={step.links[0]?.href || i}
+            step={step}
+            isLast={i === pipeline.steps.length - 1}
+          />
+        ))}
+      </Steps>
+      {pipeline.subpages && pipeline.subpages.length > 0 && (
+        <>
+          <Divider aria-hidden="true" />
+          <SubList
+            columns={pipeline.steps.length}
+            rows={Math.ceil(pipeline.subpages.length / pipeline.steps.length)}
+          >
+            {pipeline.subpages.map((link) => (
+              <PipelineRowLink key={link.href} link={link} variant="subpage" />
+            ))}
+          </SubList>
+        </>
+      )}
+    </Main>
     {pipeline.sidebar && (
       <Sidebar>
         <SidebarTitle aria-hidden="true">{pipeline.sidebar.title}</SidebarTitle>
