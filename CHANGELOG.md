@@ -1,3 +1,15 @@
+# v4.2.1 (Wed Dec 16 2026)
+
+#### 🐛 Bug Fix
+
+- Keep the open sub-nav menu above page content [#168](https://github.com/chromaui/tetra/pull/168) ([@winkerVSbecks](https://github.com/winkerVSbecks))
+
+#### Authors: 1
+
+- Varun Vachhar ([@winkerVSbecks](https://github.com/winkerVSbecks))
+
+---
+
 # v4.2.0 (Wed Dec 16 2026)
 
 #### 🚀 Enhancement
