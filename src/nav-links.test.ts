@@ -28,6 +28,9 @@ const RETIRED_URLS = [
   '/compare/backstop',
   '/compare/testingbot',
   '/ai',
+  // Retired with the use-case pages; both redirect to /features/test.
+  '/solutions/design-systems',
+  '/solutions/agencies',
 ];
 
 // The blog and docs are separate sites whose canonical URLs end in a slash;

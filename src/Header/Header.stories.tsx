@@ -241,7 +241,7 @@ export const DesktopDarkEnterpriseActive: Story = {
 };
 
 // On /enterprise below fullNavBreakpoint, the Enterprise page sits in the
-// Solutions menu, so the Solutions trigger is marked as containing it.
+// Platform menu, so the Platform trigger is marked as containing it.
 export const DesktopEnterpriseActiveMidWidth: Story = {
   args: {
     ...DesktopLight.args,
@@ -262,7 +262,7 @@ export const DesktopEnterpriseActiveMidWidth: Story = {
     ).not.toBeInTheDocument();
     await waitFor(() =>
       expect(
-        within(nav).getByRole('button', { name: 'Solutions' })
+        within(nav).getByRole('button', { name: 'Platform' })
       ).toHaveAttribute('aria-current', 'true')
     );
   },
@@ -356,41 +356,61 @@ export const DesktopLightOpen: Story = {
   },
 };
 
-// Opens Solutions and returns its open dropdown panel (not the top-level
-// list, which holds Enterprise from fullNavBreakpoint up).
-const openSolutionsPanel = async (canvasElement: HTMLElement) => {
+// Opens a menu and returns its open dropdown panel (not the top-level list,
+// which holds Enterprise from fullNavBreakpoint up).
+const openPanel = async (
+  canvasElement: HTMLElement,
+  trigger: string,
+  firstLink: RegExp
+) => {
   const canvas = within(canvasElement);
-  const MenuButton = await canvas.findByRole('button', {
-    name: 'Solutions',
-  });
+  const MenuButton = await canvas.findByRole('button', { name: trigger });
   MenuButton.focus();
   await userEvent.keyboard('{enter}');
-  const designSystems = await canvas.findByRole('link', {
-    name: /Design systems/,
-  });
-  const panel = designSystems.closest<HTMLElement>('[data-state="open"]');
+  const link = await canvas.findByRole('link', { name: firstLink });
+  const panel = link.closest<HTMLElement>('[data-state="open"]');
   await expect(panel).not.toBeNull();
   return panel as HTMLElement;
 };
 
-// From fullNavBreakpoint Enterprise is a top-level item, so Use cases doesn't
-// list it too (display: none, so it's out of the accessibility tree).
-export const DesktopLightSolutionsOpen: Story = {
+// Resources is a wide panel: one labelled column each for customer stories,
+// learning material and tools.
+export const DesktopLightResourcesOpen: Story = {
   ...DesktopLightOpen,
   parameters: {
     chromatic: { ...DesktopLightOpen.parameters?.chromatic, viewports: [1440] },
   },
   play: async ({ canvasElement }) => {
-    const panel = await openSolutionsPanel(canvasElement);
+    const panel = await openPanel(canvasElement, 'Resources', /Netlify/);
+    const groups = within(panel)
+      .getAllByRole('group')
+      .map((group) => group.getAttribute('aria-label'));
+    await expect(groups).toEqual(['Customer stories', 'Learn', 'Tools']);
+    await expect(
+      within(panel).getByRole('link', { name: /Snapshot calculator/ })
+    ).toBeInTheDocument();
+  },
+};
+
+// From fullNavBreakpoint Enterprise is a top-level item, so the Platform
+// menu doesn't list it too (display: none, so it's out of the accessibility
+// tree).
+export const DesktopLightPlatformOpenFullNav: Story = {
+  ...DesktopLightOpen,
+  parameters: {
+    chromatic: { ...DesktopLightOpen.parameters?.chromatic, viewports: [1440] },
+  },
+  play: async ({ canvasElement }) => {
+    const panel = await openPanel(canvasElement, 'Platform', /UI Context/);
     await expect(
       within(panel).queryByRole('link', { name: /Enterprise/ })
     ).toBeNull();
   },
 };
 
-// Below fullNavBreakpoint the top-level Enterprise item is hidden, so Use
-// cases lists Enterprise instead.
-export const DesktopLightSolutionsOpenMidWidth: Story = {
+// Below fullNavBreakpoint the top-level Enterprise item is hidden, so the
+// Platform menu lists Enterprise below the integrations instead.
+export const DesktopLightPlatformOpenMidWidth: Story = {
   ...DesktopLightOpen,
   globals: {
     viewport: { value: 'lg' },
@@ -399,7 +419,7 @@ export const DesktopLightSolutionsOpenMidWidth: Story = {
     chromatic: { ...DesktopLightOpen.parameters?.chromatic, viewports: [1100] },
   },
   play: async ({ canvasElement }) => {
-    const panel = await openSolutionsPanel(canvasElement);
+    const panel = await openPanel(canvasElement, 'Platform', /UI Context/);
     // The panel fades in, so wait for it to finish.
     await waitFor(() =>
       expect(
@@ -489,17 +509,17 @@ export const DesktopLightKeyboardFocusInMenu: Story = {
   },
 };
 
-// Keyboard only: open Solutions and arrow onto its first item, so Chromatic
+// Keyboard only: open Resources and arrow onto its first item, so Chromatic
 // captures the focus ring on a dropdown item. The panel is white in both
 // themes, so the ring is blue700 here even on the dark header.
-const focusFirstSolutionsItem: Story['play'] = async ({ canvasElement }) => {
+const focusFirstResourcesItem: Story['play'] = async ({ canvasElement }) => {
   const canvas = within(canvasElement);
-  const trigger = await canvas.findByRole('button', { name: 'Solutions' });
+  const trigger = await canvas.findByRole('button', { name: 'Resources' });
   trigger.focus();
   await userEvent.keyboard('{enter}');
   await userEvent.keyboard('{arrowdown}');
   const firstItem = await canvas.findByRole('link', {
-    name: /Design systems/,
+    name: /Netlify/,
   });
   await waitFor(() => expect(firstItem).toHaveFocus());
   await expect(firstItem).toHaveStyle({ outlineStyle: 'solid' });
@@ -507,7 +527,7 @@ const focusFirstSolutionsItem: Story['play'] = async ({ canvasElement }) => {
 
 export const DesktopLightKeyboardFocusInDropdown: Story = {
   ...DesktopLightKeyboardFocusInMenu,
-  play: focusFirstSolutionsItem,
+  play: focusFirstResourcesItem,
 };
 
 export const DesktopDarkKeyboardFocusInDropdown: Story = {
@@ -520,7 +540,7 @@ export const DesktopDarkKeyboardFocusInDropdown: Story = {
     backgrounds: { value: 'dark' },
     viewport: { value: 'xl' },
   },
-  play: focusFirstSolutionsItem,
+  play: focusFirstResourcesItem,
 };
 
 export const TabletLight: Story = {
@@ -612,7 +632,9 @@ export const MobileOpen: Story = {
     });
     await userEvent.click(MenuButton);
     await expect(
-      await within(document.body).findByRole('button', { name: 'Use cases' })
+      await within(document.body).findByRole('button', {
+        name: 'Customer stories',
+      })
     ).toBeVisible();
   },
 };
@@ -629,8 +651,9 @@ export const MobileOpenTall: Story = {
     const sections = [
       'View all features',
       'Integrations',
-      'Use cases',
       'Customer stories',
+      'Learn',
+      'Tools',
       'Company',
     ];
     for (const section of sections) {
@@ -643,7 +666,7 @@ export const MobileOpenTall: Story = {
       }
     }
     // The desktop nav hides Enterprise below fullNavBreakpoint; the mobile
-    // menu lists it under Use cases.
+    // menu lists it under Platform.
     await expect(
       await within(document.body).findByRole('link', { name: /Enterprise/ })
     ).toBeVisible();

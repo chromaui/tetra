@@ -214,7 +214,8 @@ export const NavMobileSection: FC<Props> = ({ section, isLast }) => {
         <NonCollapsibleTrigger>{section.name}</NonCollapsibleTrigger>
       )}
       {content}
-      {!isLast && <Divider />}
+      {/* A name with no content is a heading for the sections below it. */}
+      {!isLast && section.content.length > 0 && <Divider />}
     </>
   );
 };

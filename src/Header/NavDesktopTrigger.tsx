@@ -76,6 +76,21 @@ const NavigationMenuPipelineContent = styled.div`
   }
 `;
 
+// A wide menu is centred on the header row like the pipeline menu, sized to
+// its columns (304px each, see NavDesktopContent).
+const NavigationMenuWideContent = styled(NavigationMenuPipelineContent, {
+  shouldForwardProp: (propName) => propName !== 'columns',
+})<{ columns: number }>`
+  left: calc(50% - min(${({ columns }) => columns * 152}px, 50vw - 20px));
+  width: min(${({ columns }) => columns * 304}px, calc(100vw - 40px));
+
+  > div {
+    margin-top: 0;
+    max-height: calc(100dvh - 96px);
+    overflow: auto;
+  }
+`;
+
 const CaretDown = styled.div`
   position: relative;
   transform: translateY(2px);
@@ -112,8 +127,13 @@ export const NavDesktopTrigger: FC<DesktopItemProps> = ({ item }) => {
         (!content.belowFullNavOnly || belowFullNav)
     )
   );
+  const footerLink = item.pipeline?.sidebar?.footerLink;
+  const footerLinkActive =
+    !!footerLink?.id &&
+    footerLink.id === desktopActiveId &&
+    (!footerLink.belowFullNavOnly || !!belowFullNav);
   const isActive = desktopActiveId
-    ? desktopActiveId === item.id || containsActive
+    ? desktopActiveId === item.id || containsActive || footerLinkActive
     : false;
 
   return (
@@ -134,6 +154,10 @@ export const NavDesktopTrigger: FC<DesktopItemProps> = ({ item }) => {
           <NavigationMenuPipelineContent>
             <NavDesktopPipeline pipeline={item.pipeline} />
           </NavigationMenuPipelineContent>
+        ) : item.wide ? (
+          <NavigationMenuWideContent columns={item.menu?.length || 1}>
+            <NavDesktopContent item={item} />
+          </NavigationMenuWideContent>
         ) : (
           <NavigationMenuContent leftPosition={item.leftPosition}>
             <NavDesktopContent item={item} />

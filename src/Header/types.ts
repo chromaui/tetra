@@ -55,7 +55,24 @@ export interface HeaderDesktopPipeline {
   sidebar?: {
     title: string;
     links: HeaderPipelineLink[];
+    /**
+     * A row below the sidebar list, set off by a rule, for a page that belongs
+     * with the platform but isn't an integration (Enterprise).
+     */
+    footerLink?: HeaderPipelineFooterLink;
   };
+}
+
+export interface HeaderPipelineFooterLink extends HeaderPipelineLink {
+  /** The `desktopActiveId` this link stands for. */
+  id?: string;
+  /**
+   * Shown only below `fullNavBreakpoint`, for a page that has its own
+   * `fullNavOnly` top-level item from there up. From `fullNavBreakpoint` the
+   * row is display: none, so it's out of the tab order and the accessibility
+   * tree.
+   */
+  belowFullNavOnly?: boolean;
 }
 
 interface HeaderDesktopItemContentBase {
@@ -97,6 +114,12 @@ export interface HeaderDesktopItem {
    * the accessibility tree.
    */
   fullNavOnly?: boolean;
+  /**
+   * Centres the menu under the header row, like the pipeline menu, with
+   * `menu` columns of equal width. Each column is a labelled group named by
+   * its first separator. `leftPosition` is ignored.
+   */
+  wide?: boolean;
   /** Renders the pipeline menu layout instead of `menu` columns. */
   pipeline?: HeaderDesktopPipeline;
   menu?: {
@@ -137,7 +160,9 @@ export type LinkKeys =
   | 'context'
   /** @deprecated Frontend teams is no longer in the navigation. */
   | 'frontendTeams'
+  /** @deprecated Design systems is no longer in the navigation; its page redirects to UI Tests. */
   | 'designSystems'
+  /** @deprecated Digital agencies is no longer in the navigation; its page redirects to UI Tests. */
   | 'digitalAgencies'
   | 'aboutChromatic'
   | 'careers'

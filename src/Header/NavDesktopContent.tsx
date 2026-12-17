@@ -97,7 +97,15 @@ export const NavDesktopContent: FC<Props> = ({ item }) => {
   return (
     <Inside>
       {item.menu?.map((column, i) => (
-        <Column key={i} bg={column?.backgroundColor || 'white'} index={i}>
+        <Column
+          key={i}
+          bg={column?.backgroundColor || 'white'}
+          index={i}
+          // In a wide menu each column is a group named by its separator.
+          {...(item.wide && column.content[0]?.type === 'separator'
+            ? { role: 'group', 'aria-label': column.content[0].title }
+            : {})}
+        >
           {column.content.map((content) => (
             <Fragment key={content.title}>
               {content.type === 'separator' && (

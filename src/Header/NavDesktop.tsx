@@ -6,7 +6,7 @@ import { NavDesktopTrigger } from './NavDesktopTrigger';
 import { HeaderLinksAll, createDesktopMenu } from './data';
 import { fullNavOnly as fullNavOnlyStyles } from './styles';
 
-// Root and pipeline items stay unpositioned so a pipeline menu can be
+// Root, pipeline and wide items stay unpositioned so their menus can be
 // positioned against the full header row. Other menus position against
 // their own item.
 const NavigationMenuRoot = styled(NavigationMenu.Root)`
@@ -68,7 +68,7 @@ export const NavDesktop = ({ links, fullWidth, ...props }: NavDesktopProps) => {
           desktopLinks.map((item) => (
             <NavigationMenuItem
               key={item.name}
-              isPipeline={!!item.pipeline}
+              isPipeline={!!(item.pipeline || item.wide)}
               fullNavOnly={item.fullNavOnly}
             >
               {item.menu || item.pipeline ? (

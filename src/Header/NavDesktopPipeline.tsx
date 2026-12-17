@@ -11,7 +11,7 @@ import {
   HeaderPipelineLink,
   HeaderPipelineStep,
 } from './types';
-import { focusRing } from './styles';
+import { belowFullNavOnly, focusRing } from './styles';
 
 interface Props {
   pipeline: HeaderDesktopPipeline;
@@ -244,6 +244,15 @@ const Sidebar = styled.div`
   }
 `;
 
+const SidebarFooter = styled(SidebarList, {
+  shouldForwardProp: (propName) => propName !== 'belowFullNavOnly',
+})<{ belowFullNavOnly?: boolean }>`
+  border-top: 1px solid #e2e8ee;
+  padding-top: ${spacing[3]};
+
+  ${({ belowFullNavOnly: hide }) => hide && belowFullNavOnly}
+`;
+
 const SidebarTitle = styled.span`
   ${typography.subheading}
   line-height: 16px;
@@ -372,6 +381,16 @@ export const NavDesktopPipeline: FC<Props> = ({ pipeline }) => (
             />
           ))}
         </SidebarList>
+        {pipeline.sidebar.footerLink && (
+          <SidebarFooter
+            belowFullNavOnly={pipeline.sidebar.footerLink.belowFullNavOnly}
+          >
+            <PipelineRowLink
+              link={pipeline.sidebar.footerLink}
+              variant="integration"
+            />
+          </SidebarFooter>
+        )}
       </Sidebar>
     )}
   </Inside>
