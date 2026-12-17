@@ -3,8 +3,9 @@ import { color, fontWeight, spacing } from '../_tokens';
 import { typography } from '../_helpers';
 
 /**
- * Wide desktop shows Enterprise as a top-level link. Between the desktop
- * and wide thresholds, it lives in Platform to leave space for account actions.
+ * Width from which items marked `fullNavOnly` show, and below which entries
+ * marked `belowFullNavOnly` show. The default menus use neither: their five
+ * top-level items, Enterprise included, fit from `desktopBreakpoint` up.
  */
 export const fullNavBreakpoint = 1240;
 
@@ -25,7 +26,10 @@ export const belowFullNavOnly = css`
 `;
 
 /**
- * Width at which the desktop nav replaces the mobile menu.
+ * Width at which the desktop nav replaces the mobile menu: the narrowest width
+ * where all five top-level items fit at full spacing (9px gaps, 8px item
+ * padding, as in Figma), with at least 24px before Contact / Sign in, signed
+ * in and signed out (37px at this width).
  */
 export const desktopBreakpoint = 982;
 

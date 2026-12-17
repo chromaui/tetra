@@ -107,15 +107,13 @@ export const NavDesktopTrigger: FC<DesktopItemProps> = ({ item }) => {
   // Matches the CSS that shows `belowFullNavOnly` entries. Null until
   // hydration, so server output doesn't depend on the width.
   const belowFullNav = useMediaQuery({ max: fullNavBreakpoint - 1 });
-  const containsActive =
-    (belowFullNav && item.pipeline?.compactLink?.id === desktopActiveId) ||
-    !!item.menu?.some((column) =>
-      column.content.some(
-        (content) =>
-          content.id === desktopActiveId &&
-          (!content.belowFullNavOnly || belowFullNav)
-      )
-    );
+  const containsActive = !!item.menu?.some((column) =>
+    column.content.some(
+      (content) =>
+        content.id === desktopActiveId &&
+        (!content.belowFullNavOnly || belowFullNav)
+    )
+  );
   const isActive = desktopActiveId
     ? desktopActiveId === item.id || containsActive
     : false;

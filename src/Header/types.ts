@@ -52,8 +52,6 @@ export interface HeaderPipelineStep {
  */
 export interface HeaderDesktopPipeline {
   steps: HeaderPipelineStep[];
-  /** Link shown in the sidebar only when its top-level item is hidden. */
-  compactLink?: HeaderPipelineLink & { id: string };
   sidebar?: {
     title: string;
     links: HeaderPipelineLink[];

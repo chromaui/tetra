@@ -4,7 +4,7 @@ import { within, userEvent, expect, waitFor } from 'storybook/test';
 import { Header } from './Header';
 import { defaultLinks } from './data';
 import { SubNav } from '../SubNav';
-import { desktopBreakpoint, fullNavBreakpoint } from './styles';
+import { desktopBreakpoint } from './styles';
 
 const meta: Meta<typeof Header> = {
   title: 'Components/Header',
@@ -19,11 +19,8 @@ type Story = StoryObj<typeof Header>;
 
 // Chromatic widths on each side of the desktop breakpoint. Below it the desktop
 // nav is display: none, so desktop stories (and their play functions) need
-// the breakpoint width or wider. Desktop stories cover both nav widths: four
-// items from desktopBreakpoint, with Enterprise from fullNavBreakpoint.
-const desktopViewports = [desktopBreakpoint, fullNavBreakpoint, 1536];
-// Enterprise is hidden below fullNavBreakpoint, so stories about it start there.
-const fullNavViewports = [fullNavBreakpoint, 1536];
+// the breakpoint width or wider.
+const desktopViewports = [desktopBreakpoint, 1240, 1536];
 const mobileViewports = [320, 640, 768, desktopBreakpoint - 1];
 
 // Radix uses PointerEvent for all interactions
@@ -214,7 +211,7 @@ export const DesktopLightEnterpriseActive: Story = {
     ...DesktopLight.globals,
   },
   parameters: {
-    chromatic: { viewports: fullNavViewports },
+    chromatic: { viewports: desktopViewports },
   },
   play: async ({ canvasElement }) => {
     await expectCurrentItem(canvasElement, 'Enterprise', 'page');
@@ -232,7 +229,7 @@ export const DesktopDarkEnterpriseActive: Story = {
     backgrounds: { value: 'dark' },
   },
   parameters: {
-    chromatic: { viewports: fullNavViewports },
+    chromatic: { viewports: desktopViewports },
   },
   play: async ({ canvasElement }) => {
     await new Promise((resolve) => setTimeout(resolve, 500));
@@ -240,39 +237,9 @@ export const DesktopDarkEnterpriseActive: Story = {
   },
 };
 
-// On /enterprise below fullNavBreakpoint, the Enterprise page sits in the
-// Platform menu, so the Platform trigger is marked as containing it.
-export const DesktopEnterpriseActiveMidWidth: Story = {
-  args: {
-    ...DesktopLight.args,
-    desktopActiveId: 'enterprise',
-  },
-  globals: {
-    viewport: { value: 'lg' },
-  },
-  parameters: {
-    chromatic: { viewports: [1100] },
-  },
-  play: async ({ canvasElement }) => {
-    const nav = within(canvasElement).getByRole('navigation', {
-      name: 'Main',
-    });
-    await expect(
-      within(nav).queryByRole('link', { name: 'Enterprise' })
-    ).not.toBeInTheDocument();
-    await waitFor(() =>
-      expect(
-        within(nav).getByRole('button', { name: 'Platform' })
-      ).toHaveAttribute('aria-current', 'true')
-    );
-  },
-};
-
-// Between desktopBreakpoint and fullNavBreakpoint the desktop nav drops
-// Enterprise (display: none, so it's out of the accessibility tree too) and
-// keeps the other four items at full spacing. 1200 is where the Container's
-// side margins double, the tightest width in this range.
-export const DesktopEnterpriseHidden: Story = {
+// Enterprise is a top-level item at every desktop width. 1200 is where the
+// Container's side margins double, the tightest width above desktopBreakpoint.
+export const DesktopEnterpriseShown: Story = {
   args: {
     ...DesktopLight.args,
   },
@@ -280,31 +247,7 @@ export const DesktopEnterpriseHidden: Story = {
     viewport: { value: 'lg' },
   },
   parameters: {
-    chromatic: { viewports: [1100, 1200] },
-  },
-  play: async ({ canvasElement }) => {
-    const nav = within(canvasElement).getByRole('navigation', {
-      name: 'Main',
-    });
-    await expect(
-      within(nav).queryByRole('link', { name: 'Enterprise' })
-    ).not.toBeInTheDocument();
-    await expect(
-      within(nav).getByRole('link', { name: 'Pricing' })
-    ).toBeVisible();
-  },
-};
-
-// From fullNavBreakpoint all five items show, Enterprise included.
-export const DesktopFullNav: Story = {
-  args: {
-    ...DesktopLight.args,
-  },
-  globals: {
-    viewport: { value: 'xl' },
-  },
-  parameters: {
-    chromatic: { viewports: fullNavViewports },
+    chromatic: { viewports: [desktopBreakpoint, 1200] },
   },
   play: async ({ canvasElement }) => {
     const nav = within(canvasElement).getByRole('navigation', {
@@ -399,19 +342,27 @@ export const DesktopResourcesOpen: Story = {
   },
 };
 
-export const DesktopPlatformOpenMidWidth: Story = {
+// Enterprise is always a top-level item, so the Platform menu doesn't
+// repeat it.
+export const DesktopPlatformOpenNarrow: Story = {
   ...DesktopLightOpen,
   globals: { viewport: { value: 'lg' } },
   parameters: {
-    chromatic: { ...DesktopLightOpen.parameters?.chromatic, viewports: [1100] },
+    chromatic: {
+      ...DesktopLightOpen.parameters?.chromatic,
+      viewports: [desktopBreakpoint],
+    },
   },
   play: async (context) => {
     await DesktopLightOpen.play?.(context);
+    const link = await within(context.canvasElement).findByRole('link', {
+      name: /UI Context/,
+    });
+    const panel = link.closest<HTMLElement>('[data-state="open"]');
+    await expect(panel).not.toBeNull();
     await expect(
-      await within(context.canvasElement).findByRole('link', {
-        name: 'Enterprise',
-      })
-    ).toHaveAttribute('href', '/enterprise');
+      within(panel as HTMLElement).queryByRole('link', { name: /Enterprise/ })
+    ).toBeNull();
   },
 };
 
@@ -678,8 +629,7 @@ export const MobileOpenTall: Story = {
         }
       }
     }
-    // The desktop nav hides Enterprise below fullNavBreakpoint; the mobile
-    // menu lists it directly under Platform.
+    // The mobile menu lists Enterprise directly under Platform.
     await expect(
       await within(document.body).findByRole('link', { name: /Enterprise/ })
     ).toBeVisible();

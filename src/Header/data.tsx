@@ -384,7 +384,6 @@ export const createDesktopMenu = (
             subpages: [links.publish],
           },
         ],
-        compactLink: { ...links.enterprise, id: 'enterprise' },
         sidebar: {
           title: 'Integrations',
           links: [
@@ -425,7 +424,6 @@ export const createDesktopMenu = (
       id: 'enterprise',
       name: 'Enterprise',
       ...links.enterprise,
-      fullNavOnly: true,
     },
   ];
 };
