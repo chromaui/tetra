@@ -13,6 +13,7 @@ export const createFooterColumns = (
       { title: 'UI Tests', href: '/features/test', LinkWrapper },
       { title: 'UI Review', href: '/features/review', LinkWrapper },
       { title: 'Pricing', href: '/pricing', LinkWrapper },
+      { title: 'Enterprise', href: '/enterprise', LinkWrapper },
     ],
   },
   {
@@ -112,22 +113,6 @@ export const createFooterColumns = (
       { title: 'Monday.com', href: '/customers/monday', LinkWrapper },
       { title: 'Collective.work', href: '/customers/collective', LinkWrapper },
       { title: 'ezCater', href: '/customers/ezcater', LinkWrapper },
-    ],
-  },
-  {
-    title: 'Solutions',
-    links: [
-      { title: 'Enterprise', href: '/enterprise', LinkWrapper },
-      {
-        title: 'Design systems',
-        href: '/solutions/design-systems',
-        LinkWrapper,
-      },
-      {
-        title: 'Digital agencies',
-        href: '/solutions/agencies',
-        LinkWrapper,
-      },
     ],
   },
   {

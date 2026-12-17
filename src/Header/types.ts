@@ -99,8 +99,11 @@ export interface HeaderDesktopItem {
   fullNavOnly?: boolean;
   /** Renders the pipeline menu layout instead of `menu` columns. */
   pipeline?: HeaderDesktopPipeline;
+  /** Position menu columns against the full header row. */
+  fullRowPanel?: boolean;
   menu?: {
     content: HeaderDesktopItemContent[];
+    label?: string;
     backgroundColor?: keyof typeof color;
   }[];
 }
@@ -137,7 +140,9 @@ export type LinkKeys =
   | 'context'
   /** @deprecated Frontend teams is no longer in the navigation. */
   | 'frontendTeams'
+  /** @deprecated Design Systems is no longer in the navigation. */
   | 'designSystems'
+  /** @deprecated Digital Agencies is no longer in the navigation. */
   | 'digitalAgencies'
   | 'aboutChromatic'
   | 'careers'

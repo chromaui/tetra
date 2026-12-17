@@ -20,7 +20,7 @@ jobs:
         include:
           - repo: chromaui/chromatic-docs
             package_manager: 'pnpm' # leave blank to auto-detect from lockfile
-            node_version: '20'
+            node_version: '24.15.0' # matches chromatic-docs CI and pnpm 11
           - repo: chromaui/blog
             package_manager: 'yarn' # leave blank to auto-detect from lockfile
             node_version: '18' # matches .nvmrc (legacy Gatsby)

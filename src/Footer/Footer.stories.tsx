@@ -66,7 +66,6 @@ export const Semantics: Story = {
       'Learn',
       'Compare',
       'Customers',
-      'Solutions',
       'Company',
     ]);
     await expect(

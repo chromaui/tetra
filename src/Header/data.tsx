@@ -151,13 +151,13 @@ export const defaultLinks: HeaderLinksAll = {
     title: 'Design systems',
     icon: 'grow',
     iconColor: 'purple500',
-    href: '/solutions/design-systems',
+    href: '/features/test',
   },
   digitalAgencies: {
     title: 'Digital agencies',
     icon: 'component',
     iconColor: 'blue500',
-    href: '/solutions/agencies',
+    href: '/features/test',
   },
   aboutChromatic: {
     title: 'About Chromatic',
@@ -273,6 +273,64 @@ export const defaultLinks: HeaderLinksAll = {
   },
 };
 
+const createResourceGroups = (links: HeaderLinksAll) => [
+  {
+    name: 'Customer Stories',
+    content: [
+      {
+        ...links.netlify,
+        description: 'How Netlify rebranded in six weeks without bugs',
+      },
+      {
+        ...links.monday,
+        description: 'How 200 developers speed up their frontend velocity',
+      },
+      {
+        ...links.collective,
+        description: 'How to deliver personalized UX across borders & devices',
+      },
+      {
+        ...links.ezcater,
+        description: 'How to simultaneously test UI appearance & functionality',
+      },
+    ],
+  },
+  {
+    name: 'Learn',
+    content: [
+      { ...links.blog, description: 'News and feature updates from our team' },
+      {
+        ...links.liveSessions,
+        description:
+          'Deep dives into frontend testing, Storybook, and shipping better UI',
+      },
+      {
+        ...links.frontendTestingGuide,
+        description:
+          'We researched dozens of teams to figure out which testing strategies actually work.',
+      },
+      {
+        ...links.frontendWorkflowForAI,
+        description:
+          'How humans and agents build together without breaking prod',
+      },
+    ],
+  },
+  {
+    name: 'Tools',
+    content: [
+      {
+        ...links.snapshotCalculator,
+        description: 'Calculate monthly usage based on project-specific needs',
+      },
+      {
+        ...links.accessibilityBudgetCalculator,
+        description: 'Calculate the true cost of accessibility testing',
+      },
+    ],
+  },
+];
+
 export const createDesktopMenu = (
   links: HeaderLinksAll = defaultLinks,
   fullWidth?: boolean
@@ -340,121 +398,17 @@ export const createDesktopMenu = (
       },
     },
     {
-      id: 'solutions',
-      name: 'Solutions',
-      leftPosition: -120,
-      menu: [
-        {
-          content: [
-            {
-              type: 'separator',
-              title: 'Use cases',
-            },
-            {
-              ...links.designSystems,
-              type: 'link',
-              description: 'Ensure UI consistency and quality every commit',
-            },
-            {
-              ...links.digitalAgencies,
-              type: 'link',
-              description: 'Increase margins by speeding up client sign-off',
-            },
-            {
-              // Enterprise is a top-level item from fullNavBreakpoint up.
-              ...links.enterprise,
-              type: 'link',
-              id: 'enterprise',
-              description: 'Scale frontend development & testing',
-              belowFullNavOnly: true,
-            },
-          ],
-        },
-        {
-          content: [
-            {
-              type: 'separator',
-              title: 'Customer Stories',
-            },
-            {
-              ...links.netlify,
-              type: 'link',
-              description: 'How Netlify rebranded in six weeks without bugs',
-            },
-            {
-              ...links.monday,
-              type: 'link',
-              description:
-                'How 200 developers speed up their frontend velocity',
-            },
-            {
-              ...links.collective,
-              type: 'link',
-              description:
-                'How to deliver personalized UX across borders & devices',
-            },
-            {
-              ...links.ezcater,
-              type: 'link',
-              description:
-                'How to simultaneously test UI appearance & functionality',
-            },
-          ],
-          backgroundColor: 'white',
-        },
-      ],
-    },
-    {
       id: 'resources',
       name: 'Resources',
-      leftPosition: -220,
-      menu: [
-        {
-          content: [
-            {
-              ...links.blog,
-              type: 'link',
-              description: 'News and feature updates from our team',
-            },
-            {
-              ...links.liveSessions,
-              type: 'link',
-              description:
-                'Deep dives into frontend testing, Storybook, and shipping better UI',
-            },
-            {
-              ...links.snapshotCalculator,
-              type: 'link',
-              description:
-                'Calculate monthly usage based on project-specific needs',
-            },
-            {
-              ...links.accessibilityBudgetCalculator,
-              type: 'link',
-              description: 'Calculate the true cost of accessibility testing',
-            },
-          ],
-          backgroundColor: 'white',
-        },
-        {
-          content: [
-            {
-              ...links.frontendTestingGuide,
-              type: 'link',
-              title: 'Frontend testing guide',
-              description:
-                'We researched dozens of teams to figure out which testing strategies actually work.',
-            },
-            {
-              ...links.frontendWorkflowForAI,
-              type: 'link',
-              description:
-                'How humans and agents build together without breaking prod',
-            },
-          ],
-          backgroundColor: 'blue50',
-        },
-      ],
+      fullRowPanel: true,
+      menu: createResourceGroups(links).map(({ name, content }) => ({
+        label: name,
+        content: [
+          { type: 'separator', title: name },
+          ...content.map((link) => ({ ...link, type: 'link' as const })),
+        ],
+        backgroundColor: 'white',
+      })),
     },
     {
       id: 'docs',
@@ -470,7 +424,6 @@ export const createDesktopMenu = (
       id: 'enterprise',
       name: 'Enterprise',
       ...links.enterprise,
-      fullNavOnly: true,
     },
   ];
 };
@@ -481,13 +434,14 @@ export const createMobileMenu = (
   return [
     {
       name: 'Platform',
-      maxItems: 3,
+      maxItems: 4,
       moreLabel: 'View all features',
       moreTitle: 'Features',
       content: [
         links.context,
         links.uiTest,
         links.uiReview,
+        links.enterprise,
         links.visualTest,
         links.interactionTest,
         links.accessibilityTest,
@@ -497,7 +451,7 @@ export const createMobileMenu = (
       ],
     },
     {
-      content: [links.pricing, links.docs, links.blog, links.sales],
+      content: [links.pricing, links.docs, links.sales],
     },
     {
       name: 'Integrations',
@@ -511,16 +465,12 @@ export const createMobileMenu = (
         links.figmaPlugin,
       ],
     },
-    {
-      name: 'Use cases',
+    { name: 'Resources', content: [] },
+    ...createResourceGroups(links).map(({ name, content }) => ({
+      name,
+      content,
       collapsible: true,
-      content: [links.enterprise, links.designSystems, links.digitalAgencies],
-    },
-    {
-      name: 'Customer stories',
-      collapsible: true,
-      content: [links.netlify, links.monday, links.collective, links.ezcater],
-    },
+    })),
     {
       name: 'Company',
       collapsible: true,

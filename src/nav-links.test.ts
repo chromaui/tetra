@@ -13,6 +13,8 @@ import { createFooterColumns, footerSocialLinks } from './Footer/data';
 // Each one redirects permanently, so nav links must use the destination.
 const RETIRED_URLS = [
   '/solutions/frontend',
+  '/solutions/design-systems',
+  '/solutions/agencies',
   '/frontend-delivery-platform',
   '/design-system-platform',
   '/features/frontend-testing',
