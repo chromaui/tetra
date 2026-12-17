@@ -11,7 +11,7 @@ import {
   HeaderPipelineLink,
   HeaderPipelineStep,
 } from './types';
-import { focusRing } from './styles';
+import { belowFullNavOnly, focusRing } from './styles';
 
 interface Props {
   pipeline: HeaderDesktopPipeline;
@@ -349,6 +349,12 @@ const PipelineColumn = ({
   </Column>
 );
 
+const CompactLinks = styled(SidebarList)`
+  border-top: 1px solid ${color.slate300};
+  padding-top: ${spacing[3]};
+  ${belowFullNavOnly}
+`;
+
 export const NavDesktopPipeline: FC<Props> = ({ pipeline }) => (
   <Inside>
     <Steps>
@@ -372,6 +378,14 @@ export const NavDesktopPipeline: FC<Props> = ({ pipeline }) => (
             />
           ))}
         </SidebarList>
+        {pipeline.compactLink && (
+          <CompactLinks>
+            <PipelineRowLink
+              link={pipeline.compactLink}
+              variant="integration"
+            />
+          </CompactLinks>
+        )}
       </Sidebar>
     )}
   </Inside>

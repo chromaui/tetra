@@ -51,13 +51,15 @@ const NavigationMenuTrigger = styled(NavigationMenu.Trigger, {
 // The pipeline menu is positioned against the header row (see Header's
 // Wrapper). It starts at the bottom of the trigger and uses
 // padding to cover the gap so the pointer can travel into it.
-const NavigationMenuPipelineContent = styled.div`
+const NavigationMenuRowContent = styled.div<{ compact?: boolean }>`
   position: absolute;
   top: 52px;
   /* Centred on the header row; may extend past the container edges, but
      keeps 20px from the viewport. */
-  left: calc(50% - min(565px, 50vw - 20px));
-  width: min(1130px, calc(100vw - 40px));
+  left: calc(
+    50% - min(${({ compact }) => (compact ? 456 : 565)}px, 50vw - 20px)
+  );
+  width: min(${({ compact }) => (compact ? 912 : 1130)}px, calc(100vw - 40px));
   padding-top: 26px;
   z-index: 100;
 
@@ -105,13 +107,15 @@ export const NavDesktopTrigger: FC<DesktopItemProps> = ({ item }) => {
   // Matches the CSS that shows `belowFullNavOnly` entries. Null until
   // hydration, so server output doesn't depend on the width.
   const belowFullNav = useMediaQuery({ max: fullNavBreakpoint - 1 });
-  const containsActive = !!item.menu?.some((column) =>
-    column.content.some(
-      (content) =>
-        content.id === desktopActiveId &&
-        (!content.belowFullNavOnly || belowFullNav)
-    )
-  );
+  const containsActive =
+    (belowFullNav && item.pipeline?.compactLink?.id === desktopActiveId) ||
+    !!item.menu?.some((column) =>
+      column.content.some(
+        (content) =>
+          content.id === desktopActiveId &&
+          (!content.belowFullNavOnly || belowFullNav)
+      )
+    );
   const isActive = desktopActiveId
     ? desktopActiveId === item.id || containsActive
     : false;
@@ -131,9 +135,13 @@ export const NavDesktopTrigger: FC<DesktopItemProps> = ({ item }) => {
       </NavigationMenuTrigger>
       <NavigationMenu.Content asChild>
         {item.pipeline ? (
-          <NavigationMenuPipelineContent>
+          <NavigationMenuRowContent>
             <NavDesktopPipeline pipeline={item.pipeline} />
-          </NavigationMenuPipelineContent>
+          </NavigationMenuRowContent>
+        ) : item.fullRowPanel ? (
+          <NavigationMenuRowContent compact>
+            <NavDesktopContent item={item} />
+          </NavigationMenuRowContent>
         ) : (
           <NavigationMenuContent leftPosition={item.leftPosition}>
             <NavDesktopContent item={item} />

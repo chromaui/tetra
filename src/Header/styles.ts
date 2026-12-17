@@ -3,11 +3,8 @@ import { color, fontWeight, spacing } from '../_tokens';
 import { typography } from '../_helpers';
 
 /**
- * Width from which every top-level item shows, Enterprise included. It's the
- * narrowest width where all six fit at full spacing (9px gaps, 8px item
- * padding, as in Figma) with at least 24px before Contact / Sign in. Between
- * 1200 and 1239 the Container's side margins double, so six don't fit there.
- * Items marked `fullNavOnly` are hidden below it.
+ * Wide desktop shows Enterprise as a top-level link. Between the desktop
+ * and wide thresholds, it lives in Platform to leave space for account actions.
  */
 export const fullNavBreakpoint = 1240;
 
@@ -28,9 +25,7 @@ export const belowFullNavOnly = css`
 `;
 
 /**
- * Width at which the desktop nav replaces the mobile menu: the narrowest width
- * where the five items left once Enterprise is hidden fit at full spacing,
- * with at least 24px before Contact / Sign in, signed in and signed out.
+ * Width at which the desktop nav replaces the mobile menu.
  */
 export const desktopBreakpoint = 982;
 

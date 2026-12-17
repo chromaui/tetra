@@ -1,3 +1,4 @@
+import { css } from '@emotion/react';
 import styled from '@emotion/styled';
 import React, { FC, Fragment } from 'react';
 import { color, spacing } from '../_tokens';
@@ -15,7 +16,7 @@ interface Props {
   item: HeaderDesktopItem;
 }
 
-const Inside = styled.div`
+const Inside = styled.div<{ fullRowPanel?: boolean }>`
   display: flex;
   flex-direction: row;
   box-shadow:
@@ -24,6 +25,14 @@ const Inside = styled.div`
   border-radius: 6px;
   overflow: hidden;
   margin-top: 8px;
+
+  ${({ fullRowPanel }) =>
+    fullRowPanel &&
+    css`
+      margin-top: 0;
+      max-height: calc(100dvh - 96px);
+      overflow: auto;
+    `}
 `;
 
 const Column = styled.div<{ bg: keyof typeof color; index: number }>`
@@ -95,9 +104,15 @@ const NavDesktopItemCard = ({
 
 export const NavDesktopContent: FC<Props> = ({ item }) => {
   return (
-    <Inside>
+    <Inside fullRowPanel={item.fullRowPanel}>
       {item.menu?.map((column, i) => (
-        <Column key={i} bg={column?.backgroundColor || 'white'} index={i}>
+        <Column
+          key={i}
+          bg={column.backgroundColor || 'white'}
+          index={i}
+          role={column.label ? 'group' : undefined}
+          aria-label={column.label}
+        >
           {column.content.map((content) => (
             <Fragment key={content.title}>
               {content.type === 'separator' && (
