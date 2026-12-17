@@ -82,7 +82,11 @@ describe('links rendered through a single-child linkWrapper', () => {
         renderToString(<NavMobileSection section={section} isLast={false} />)
       ).not.toThrow();
       // Collapsed sections do not render their items, so render each one.
-      for (const item of section.content) {
+      const items = [
+        ...section.content,
+        ...(section.groups ?? []).flatMap((group) => group.content),
+      ];
+      for (const item of items) {
         expect(() => renderToString(<NavMobileItem {...item} />)).not.toThrow();
       }
     }
