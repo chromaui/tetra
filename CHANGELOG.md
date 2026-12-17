@@ -1,3 +1,16 @@
+# v4.3.0 (Thu Dec 17 2026)
+
+#### 🚀 Enhancement
+
+- Consolidate shared Resources navigation in Tetra [#170](https://github.com/chromaui/tetra/pull/170) ([@domyen](https://github.com/domyen) [@claude](https://github.com/claude))
+
+#### Authors: 2
+
+- Claude ([@claude](https://github.com/claude))
+- Dominic Nguyen ([@domyen](https://github.com/domyen))
+
+---
+
 # v4.2.1 (Wed Dec 16 2026)
 
 #### 🐛 Bug Fix
