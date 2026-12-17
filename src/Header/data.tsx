@@ -465,12 +465,15 @@ export const createMobileMenu = (
         links.figmaPlugin,
       ],
     },
-    { name: 'Resources', content: [] },
-    ...createResourceGroups(links).map(({ name, content }) => ({
-      name,
-      content,
+    {
+      name: 'Resources',
       collapsible: true,
-    })),
+      content: [],
+      groups: createResourceGroups(links).map(({ name, content }) => ({
+        name,
+        content,
+      })),
+    },
     {
       name: 'Company',
       collapsible: true,

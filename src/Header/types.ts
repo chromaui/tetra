@@ -11,6 +11,12 @@ export interface HeaderMobileSection {
   /** Eyebrow shown above the revealed items once `moreLabel` is pressed. */
   moreTitle?: string;
   collapsible?: boolean;
+  /**
+   * Labelled groups of links shown after `content`, each under its own
+   * eyebrow. Use with `collapsible` to fold several related lists (such as
+   * Resources) into one expandable row.
+   */
+  groups?: { name: string; content: HeaderMobileSection['content'] }[];
   content: {
     title: string;
     href: string;

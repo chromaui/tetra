@@ -31,6 +31,12 @@ const NonCollapsibleTrigger = styled.div<{ spaced?: boolean }>`
   color: ${color.slate600};
 `;
 
+const Group = styled.div`
+  & + & {
+    margin-top: ${spacing[2]};
+  }
+`;
+
 const CollapsibleTrigger = styled(Collapsible.Trigger)`
   all: unset;
   box-sizing: border-box;
@@ -147,20 +153,22 @@ export const NavMobileSection: FC<Props> = ({ section, isLast }) => {
     : section.content;
   const listMore = section.content.slice(section.maxItems);
 
+  const renderItem = (item: HeaderMobileSection['content'][number]) => (
+    <NavMobileItem
+      key={item.title}
+      icon={item.icon}
+      customIcon={item.customIcon}
+      iconColor={item.iconColor}
+      iconBackground={item.iconBackground}
+      title={item.title}
+      href={item.href}
+      linkWrapper={item.linkWrapper}
+    />
+  );
+
   const content = (
     <>
-      {list.map((item) => (
-        <NavMobileItem
-          key={item.title}
-          icon={item.icon}
-          customIcon={item.customIcon}
-          iconColor={item.iconColor}
-          iconBackground={item.iconBackground}
-          title={item.title}
-          href={item.href}
-          linkWrapper={item.linkWrapper}
-        />
-      ))}
+      {list.map(renderItem)}
       {section.maxItems && listMore.length > 0 && (
         <Collapsible.Root open={moreOpen} onOpenChange={setMoreOpen}>
           <MoreTrigger>
@@ -175,21 +183,18 @@ export const NavMobileSection: FC<Props> = ({ section, isLast }) => {
                 {section.moreTitle}
               </NonCollapsibleTrigger>
             )}
-            {listMore.map((item) => (
-              <NavMobileItem
-                key={item.title}
-                icon={item.icon}
-                customIcon={item.customIcon}
-                iconColor={item.iconColor}
-                iconBackground={item.iconBackground}
-                title={item.title}
-                href={item.href}
-                linkWrapper={item.linkWrapper}
-              />
-            ))}
+            {listMore.map(renderItem)}
           </Collapsible.Content>
         </Collapsible.Root>
       )}
+      {section.groups?.map((group) => (
+        <Group key={group.name} role="group" aria-label={group.name}>
+          <NonCollapsibleTrigger aria-hidden="true" spaced>
+            {group.name}
+          </NonCollapsibleTrigger>
+          {group.content.map(renderItem)}
+        </Group>
+      ))}
     </>
   );
 

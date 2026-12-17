@@ -577,7 +577,7 @@ export const MobileOpen: Story = {
       'Enterprise',
     ]);
     await expect(menu.queryByRole('button', { name: 'Use cases' })).toBeNull();
-    await expect(menu.getByText('Resources')).toBeVisible();
+    await expect(menu.getByRole('button', { name: 'Resources' })).toBeVisible();
   },
 };
 
@@ -586,16 +586,21 @@ export const MobileResourcesOpen: Story = {
   play: async (context) => {
     await MobileOpen.play?.(context);
     const menu = within(await within(document.body).findByRole('dialog'));
+    // Resources is one expandable row holding all three groups.
+    for (const name of Object.keys(resourceHrefs)) {
+      await expect(menu.queryByRole('button', { name })).toBeNull();
+    }
+    const trigger = menu.getByRole('button', { name: 'Resources' });
+    trigger.focus();
+    await userEvent.keyboard('{Enter}');
+    const controlsId = trigger.getAttribute('aria-controls');
+    const panel = controlsId && document.getElementById(controlsId);
+    if (!panel) throw new Error('Missing Resources panel');
+    await waitFor(() => expect(panel).toBeVisible());
     for (const [name, hrefs] of Object.entries(resourceHrefs)) {
-      const trigger = menu.getByRole('button', { name });
-      trigger.focus();
-      await userEvent.keyboard('{Enter}');
-      const controlsId = trigger.getAttribute('aria-controls');
-      const panel = controlsId && document.getElementById(controlsId);
-      if (!panel) throw new Error('Missing Resources group panel');
-      await waitFor(() => expect(panel).toBeVisible());
+      const group = within(panel).getByRole('group', { name });
       await expect(
-        within(panel)
+        within(group)
           .getAllByRole('link')
           .map((link) => link.getAttribute('href'))
       ).toEqual(hrefs);
@@ -615,13 +620,14 @@ export const MobileOpenTall: Story = {
     const sections = [
       'View all features',
       'Integrations',
-      'Customer Stories',
-      'Learn',
-      'Tools',
+      'Resources',
       'Company',
     ];
+    // Search the mobile dialog only: the hidden desktop nav also has a
+    // Resources button.
+    const dialog = await within(document.body).findByRole('dialog');
     for (const section of sections) {
-      const buttons = document.querySelectorAll('button');
+      const buttons = dialog.querySelectorAll('button');
       for (const btn of buttons) {
         if (btn.textContent?.trim().startsWith(section)) {
           await userEvent.click(btn);
