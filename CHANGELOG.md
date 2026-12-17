@@ -1,3 +1,16 @@
+# v4.3.1 (Thu Dec 17 2026)
+
+#### 🐛 Bug Fix
+
+- Put mobile Resources groups inside one expandable row [#171](https://github.com/chromaui/tetra/pull/171) ([@claude](https://github.com/claude) [@winkerVSbecks](https://github.com/winkerVSbecks))
+
+#### Authors: 2
+
+- Claude ([@claude](https://github.com/claude))
+- Varun Vachhar ([@winkerVSbecks](https://github.com/winkerVSbecks))
+
+---
+
 # v4.3.0 (Thu Dec 17 2026)
 
 #### 🚀 Enhancement
